@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:;">
+<title>BoardTrace 1.0.0 使用指南</title>
+<style>
+:root{color-scheme:light;--dark:#102638;--muted:#4d6678;--mint:#006f64;--line:#dce6eb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7f9;color:#153043;font:16px/1.75 "Microsoft YaHei UI","PingFang SC",sans-serif}
+header{background:var(--dark);color:white;padding:34px 24px 48px}
+main,.inner{max-width:1060px;margin:auto}.brand{display:flex;align-items:center;gap:12px;font:600 22px "Segoe UI",sans-serif;letter-spacing:.2px}
+.brand svg{width:36px;height:36px;background:#007f73;border-radius:10px;padding:6px}
+header small{font:14px 'Segoe UI',sans-serif;color:#a6ced6;margin-left:auto}
+h1{font-size:clamp(28px,4vw,38px);margin:35px 0 7px;line-height:1.35}header p{color:#cbe4ec;margin:0;max-width:810px}
+main{padding:0 22px 36px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:-20px 0 23px}
+a{color:var(--mint);text-underline-offset:4px}nav a{font-size:14px;padding:7px 16px;background:white;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}a:hover{color:#0a4d85;text-decoration:underline}
+article{margin:18px auto 24px;padding:clamp(18px,3.4vw,34px);background:#fff;border:1px solid var(--line);border-radius:16px}
+h2{font-size:23px;line-height:1.38;margin:0 0 12px}h2 span{font:700 17px 'Segoe UI',sans-serif;color:var(--mint);margin-right:14px}
+h3{font-size:17px;margin:24px 0 5px}figure{margin:17px 0 0}img{width:100%;height:auto;display:block;border:1px solid #d8e3e9;border-radius:10px}figcaption{margin-top:6px;color:var(--muted);font-size:13px}
+p,ul,ol{margin:7px 0 12px}li{margin-bottom:5px}code{padding:2px 5px;border-radius:5px;background:#eaf3f6;color:#214258;font:14px Consolas,monospace;overflow-wrap:anywhere}
+aside{border-radius:9px;border-left:4px solid #098576;background:#e9f8f5;padding:13px 18px;margin:18px 0 0;color:#124e47}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}th{background:#f2f7f9}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 35px}
+@media print{header,body,main,article{background:white;color:black;margin:0;padding:0;border:none}header p,.brand,header small{color:#243e50}nav,footer{display:none}article{break-before:page}article:first-of-type{break-before:auto}figure,table{break-inside:avoid}h2{break-after:avoid}img{max-height:47vh;object-fit:contain}}
+</style>
+</head>
+<body>
+<header id="top"><div class="inner"><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4V20H15L20 15M5 11H13L20 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="white"><circle cx="5" cy="4" r="2.2"/><circle cx="20" cy="4" r="2.2"/><circle cx="20" cy="15" r="2.2"/></g></svg>BoardTrace <small>Windows &nbsp; / &nbsp; 1.0.0</small></div>
+<h1>一块控制板，怎样从测试失败走到关单？</h1><p>用随包的合成记录体验整个过程。演示库和正式库分开保存，整个过程无需联网或连接硬件。</p></div></header>
+<main>
+<nav aria-label="目录"><a href="#start">启动</a><a href="#sn">单板履历</a><a href="#fix">复测与关单</a><a href="#yield">读懂良率</a><a href="#import">导入自己的表</a><a href="#backup">备份恢复</a></nav>
+<article id="start"><h2><span>01</span>先确认当前资料库</h2>
+<p>把压缩包完整解压到本地可写目录，双击 <code>BoardTrace.exe</code>。首次启动时，右上角显示“演示库 · 合成数据”。样本中有 420 块板，只有 418 块存在测试记录。</p>
+<figure><img width="1350" height="805" src="overview.png" alt="生产概览显示 418 块受测，直通率 86.8%，最终良率 96.7%，三张在修工单"><figcaption>趋势图按首测日归组。列表中的待核对提示可以直接打开对应板号。</figcaption></figure></article>
+<article id="sn"><h2><span>02</span>查询 BT26-0417</h2><p>按 Ctrl + F，输入 <code>BT26-0417</code> 并按回车。它在 13:22 烧录成功，13:24 通过 ICT，13:28 在 FCT-01 出现通信超时，随后开单并处理线束。选中失败事件，再点“详情”，可以核对原始文件、工作表、行号和文件指纹。</p>
+<figure><img width="1350" height="805" src="trace.png" alt="同一 SN 的烧录、测试失败和维修记录"><figcaption>选中事件下方可见该条证据。空白字段按原记录保留。</figcaption></figure></article>
+<article id="fix"><h2><span>03</span>导入复测记录，核对后关单</h2>
+<ol><li>在演示库按 Ctrl + O，选择 <code>examples/复测补录.csv</code>。首次预览显示 1 条可导入。确认写入前核对当前库名。</li><li>点击“返修管理”，选择“待复核”中的 <code>RW-0003</code>。核对复测时间晚于 13:44 的维修时间，工位为 FCT-01。</li><li>确认实际经办人及时间后点击“核验并关单”。若复测仍失败，选“继续返修”，保留上一轮维修记录。</li></ol>
+<figure><img width="1350" height="805" src="repair.png" alt="复测通过的关单证据与原工单时间线"><figcaption>再次导入同一条只会提示重复。若两份来源都没有工位名，必须先人工核实实际工位。</figcaption></figure>
+<aside>想体验新建工单，可从“待建单”列表点一条失败记录，填写经办人和实际故障描述。完成维修后登记原因、措施以及真实时间。</aside></article>
+<article id="yield"><h2><span>04</span>复测通过，为什么直通率没变？</h2>
+<table><thead><tr><th>口径</th><th>补录前</th><th>补录后</th></tr></thead><tbody>
+<tr><td>有测试记录的板数</td><td>418</td><td>418</td></tr><tr><td>首次通过</td><td>363 / 418</td><td>363 / 418</td></tr><tr><td>最终通过</td><td>404 / 418</td><td>405 / 418</td></tr><tr><td>发生过复测</td><td>41</td><td>42</td></tr></tbody></table>
+<p>板号相同，首次失败仍在。新记录改变末次结果，关单只记录处置结果。每个已记录的测试工位必须都通过。按日期筛选时，后续复测归入首测日。限定工位时，日期也按该工位重新计算。</p>
+<figure><img width="1350" height="805" src="yield.png" alt="补录后显示 405 块最终通过的良率明细"><figcaption>可切换到产品、工位、批次、不良代码或单板明细，导出所选范围内的分析结果。</figcaption></figure>
+<aside>首版没有配置工艺路线，无法凭空推断整站漏测。固件版本不一致或最后一次烧录后缺测试会单独标注，正式放行仍由质量人员确认。</aside></article>
+<article id="import"><h2><span>05</span>从自己的表格开始</h2>
+<p>先用左下角开关切换到正式库。准备一份纯数据副本，每个事件独占一行。请先核对手头的表格格式，再点“确认导入”。</p>
+<ul><li>支持 CSV、TSV、TXT 和 XLSX，单个文件最大 32 MiB，每张表最多 10 万条。多张工作表可逐张切换，公式请先转为值。</li><li>序列号、时间、结果必填。无工序列时手动指定类型。烧录成功必须有固件版本。板号请设为文本，保留前导零。</li><li>同板号、工序、工位和时间视作一次事件。内容相同会跳过，有差异会隔离。改动源文件后点“重读文件”。</li><li>点击预检上的分类查看出错行。需要留底时先导出预检单，跳过的无效行不会写入资料库。</li></ul>
+<figure><img width="1350" height="805" src="preview.png" alt="预检对重复、冲突、缺少序列号和日期异常分别给出说明"><figcaption>图为演示库预览 examples/重复与异常.csv 的结果，未提交。</figcaption></figure></article>
+<article id="backup"><h2><span>06</span>备份与恢复</h2><p>在“数据管理”把当前数据库备份到 <code>BoardTrace-data</code> 目录外。该备份包含已入库事件、导入批次和工单履历，原始文件和异常行清单需要另行保留。</p>
+<p>恢复前退出程序并保留现有数据文件。将同版程序解压到新目录，创建 <code>BoardTrace-data</code> 文件夹。把正式库备份副本命名为 <code>production.db</code> 后放入，演示库使用 <code>demo.db</code>。再启动程序核对库名、板号与工单数。</p>
+<p>资料库和导出为本地明文，适合受控的单机环境。程序不会连接生产设备、写入固件或自动判定出货合格。</p><a href="#top">回到顶部 ↑</a></article>
+</main><footer>BoardTrace 1.0.0 &nbsp; · &nbsp; 本页图像均来自合成数据的离屏测试 &nbsp; · &nbsp; 无外部链接或脚本</footer>
+</body>
+</html>

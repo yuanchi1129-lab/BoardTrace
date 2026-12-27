@@ -1,0 +1,269 @@
+{
+  "product": "BoardTrace",
+  "version": "1.0.0",
+  "built_for": "Windows .NET Framework 4.8 + WinSQLite",
+  "exe_sha256": "9588c89a0d3a96c1ba910da1a29898d80fbce51a79c9d23533074b43c0c86a4d",
+  "synthetic": true,
+  "assertions_by_suite": {
+    "导入": 129,
+    "存储与工单": 94,
+    "追溯与统计": 12610,
+    "跨模块业务": 98,
+    "界面操作": 138,
+    "独立交叉": 2798,
+    "交付程序集": 17
+  },
+  "samples": {
+    "rows": 1298,
+    "sn": 420,
+    "flash": 426,
+    "total": [
+      418,
+      363,
+      404,
+      41
+    ],
+    "after": [
+      418,
+      363,
+      405,
+      42
+    ],
+    "testFails": 55,
+    "batch": {
+      "A7-1201": [
+        50,
+        42,
+        49,
+        7
+      ],
+      "A7-1202": [
+        50,
+        45,
+        49,
+        4
+      ],
+      "A7-1203": [
+        39,
+        33,
+        38,
+        5
+      ],
+      "M2-1201": [
+        50,
+        44,
+        48,
+        4
+      ],
+      "M2-1202": [
+        50,
+        44,
+        50,
+        6
+      ],
+      "M2-1203": [
+        39,
+        34,
+        36,
+        2
+      ],
+      "S4-1201": [
+        50,
+        48,
+        50,
+        2
+      ],
+      "S4-1202": [
+        50,
+        42,
+        49,
+        7
+      ],
+      "S4-1203": [
+        40,
+        31,
+        35,
+        4
+      ]
+    },
+    "station": {
+      "FCT-01": [
+        210,
+        183,
+        204,
+        21
+      ],
+      "FCT-02": [
+        203,
+        185,
+        200,
+        15
+      ],
+      "ICT-01": [
+        418,
+        408,
+        413,
+        5
+      ]
+    },
+    "product": {
+      "A7 控制板": [
+        139,
+        120,
+        136,
+        16
+      ],
+      "M2 驱动板": [
+        139,
+        122,
+        134,
+        12
+      ],
+      "S4 采集板": [
+        140,
+        121,
+        134,
+        13
+      ]
+    },
+    "day": {
+      "2026-12-01": [
+        30,
+        24,
+        29,
+        5
+      ],
+      "2026-12-02": [
+        30,
+        26,
+        30,
+        4
+      ],
+      "2026-12-03": [
+        30,
+        28,
+        29,
+        1
+      ],
+      "2026-12-04": [
+        30,
+        29,
+        29,
+        0
+      ],
+      "2026-12-05": [
+        30,
+        27,
+        30,
+        3
+      ],
+      "2026-12-06": [
+        30,
+        27,
+        29,
+        2
+      ],
+      "2026-12-07": [
+        30,
+        27,
+        30,
+        3
+      ],
+      "2026-12-08": [
+        30,
+        26,
+        30,
+        4
+      ],
+      "2026-12-09": [
+        30,
+        24,
+        29,
+        5
+      ],
+      "2026-12-10": [
+        30,
+        27,
+        30,
+        3
+      ],
+      "2026-12-11": [
+        30,
+        25,
+        28,
+        3
+      ],
+      "2026-12-12": [
+        30,
+        27,
+        29,
+        2
+      ],
+      "2026-12-13": [
+        30,
+        26,
+        30,
+        4
+      ],
+      "2026-12-14": [
+        28,
+        20,
+        22,
+        2
+      ]
+    }
+  },
+  "ui_offscreen": {
+    "images": 31,
+    "clipping_alerts": []
+  },
+  "stress_run": {
+    "exe": "9588c89a0d3a96c1ba910da1a29898d80fbce51a79c9d23533074b43c0c86a4d",
+    "passed": 17,
+    "checks": [
+      "Actual release assembly",
+      "Embedded demo data",
+      "Actual WPF view 0",
+      "Actual WPF view 1",
+      "Actual WPF view 2",
+      "Actual WPF view 3",
+      "Actual WPF view 4",
+      "Actual WPF view 5",
+      "Actual WPF view 6",
+      "No visible window",
+      "100k valid lines",
+      "100k committed with correct SHA",
+      "Reopen 100k",
+      "First 50%, final 90%, 20k retested",
+      "Cohort and defect conservation",
+      "Serial provenance after unordered replay",
+      "100k export -> import unchanged"
+    ],
+    "synthetic": true,
+    "rows": 100000,
+    "boards": 40000,
+    "first": 20000,
+    "final": 36000,
+    "retests": 20000,
+    "peakProcessMiB": 376,
+    "timing": {
+      "parse_and_preview_ms": 859,
+      "transaction_ms": 586,
+      "reopen_read_ms": 418,
+      "analytics_ms": 170,
+      "csv_export_ms": 496,
+      "reimport_preview_ms": 1838
+    }
+  },
+  "independent_sqlite_check": {
+    "version": "3.49.1",
+    "fixtures": 5
+  },
+  "limitations": [
+    "无真实产线数据",
+    "没有控制物理设备",
+    "离屏界面测试未操作人工桌面",
+    "未覆盖全系列 Windows 镜像",
+    "没有真实突然断电试验"
+  ]
+}
